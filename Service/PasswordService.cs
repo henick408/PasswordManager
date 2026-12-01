@@ -8,7 +8,6 @@ namespace PasswordManager.Service;
 
 public class PasswordService(PasswordRepository passwordRepository, IEncryptionService encryptionService) : IPasswordService
 {
-    /// <inheritdoc />
     public async Task<PasswordList> GetPasswords()
     {
         IList<EncryptedPassword> encryptedPasswords = await passwordRepository.ListPasswords();
@@ -23,7 +22,6 @@ public class PasswordService(PasswordRepository passwordRepository, IEncryptionS
             }
             catch (CryptographicException)
             {
-                // Tampered, swapped between rows/users, corrupted or unsupported version.
                 skippedCount++;
             }
         }

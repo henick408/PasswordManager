@@ -20,7 +20,6 @@ public partial class AddEditPasswordDialog : Window
         DataContext = viewModel;
     }
 
-    /// <summary>Closes with <c>true</c> only when the entry is valid; otherwise the errors are shown in the form.</summary>
     private void SaveChangesButton_OnClick(object? sender, RoutedEventArgs e)
     {
         if (viewModel is null || viewModel.TryPrepareForSave())

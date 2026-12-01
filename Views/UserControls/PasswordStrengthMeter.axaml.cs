@@ -5,13 +5,8 @@ using PasswordManager.Utils;
 
 namespace PasswordManager.Views.UserControls;
 
-/// <summary>
-/// Coloured bar (5 segments) and label showing the strength of <see cref="Password"/>
-/// (see <see cref="PasswordStrength"/>). Hidden while the password is empty.
-/// </summary>
 public partial class PasswordStrengthMeter : UserControl
 {
-    /// <summary>Password to evaluate. Bind it to the field being edited (e.g. <c>{Binding #Field.Password}</c>).</summary>
     public static readonly StyledProperty<string?> PasswordProperty =
         AvaloniaProperty.Register<PasswordStrengthMeter, string?>(nameof(Password));
 
@@ -23,7 +18,6 @@ public partial class PasswordStrengthMeter : UserControl
 
     private static readonly IBrush EmptySegmentBrush = new SolidColorBrush(Color.Parse("#DDDDDD"));
 
-    /// <summary>Colour, label and number of filled segments for each level.</summary>
     private static readonly Dictionary<PasswordStrengthLevel, (IBrush Brush, string Label, int Segments)> Levels = new()
     {
         [PasswordStrengthLevel.VeryWeak] = (new SolidColorBrush(Color.Parse("#D32F2F")), "Very weak", 1),
@@ -48,7 +42,6 @@ public partial class PasswordStrengthMeter : UserControl
         }
     }
 
-    /// <summary>Re-evaluates the password and repaints the segments and the label.</summary>
     private void Update()
     {
         (_, PasswordStrengthLevel level) = PasswordStrength.Evaluate(Password);

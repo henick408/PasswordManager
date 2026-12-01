@@ -6,10 +6,6 @@ namespace PasswordManager.Dto;
 
 public class PasswordEntry
 {
-    /// <summary>
-    /// Entry id (= password.id). Not part of the encrypted JSON; it is bound to the ciphertext
-    /// through the AAD instead. <see cref="Guid.Empty"/> means a new, not yet saved entry.
-    /// </summary>
     [JsonIgnore]
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;

@@ -142,7 +142,6 @@ public partial class LoginRegisterViewModel : ViewModelBase
         catch (SupabaseAuthException exception)
             when (exception.Reason is Reason.UserBadLogin or Reason.UserBadPassword)
         {
-            // Stored credentials are outdated (e.g. the master password was changed).
             await biometricLoginService.DisableAsync();
             IsBiometricReady = false;
             AuthError = $"{BiometricDisplayName} sign-in data is outdated";
@@ -218,7 +217,6 @@ public partial class LoginRegisterViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Shown when Supabase cannot be reached during sign-in or sign-up.</summary>
     private void ShowConnectionError()
     {
         AuthError = "Cannot connect to the server";

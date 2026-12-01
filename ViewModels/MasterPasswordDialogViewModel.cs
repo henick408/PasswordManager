@@ -5,7 +5,6 @@ namespace PasswordManager.ViewModels;
 
 public partial class MasterPasswordDialogViewModel : ViewModelBase
 {
-    /// <summary>Raised with the entered password, or <c>null</c> when the dialog was cancelled.</summary>
     public event Action<string?>? CloseRequested;
 
     public string Title { get; }
@@ -15,7 +14,6 @@ public partial class MasterPasswordDialogViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(ConfirmCommand))]
     public partial string Password { get; set; } = string.Empty;
 
-    // Design-time constructor
     public MasterPasswordDialogViewModel() : this("Confirm master password", "Enter your master password to continue.") { }
 
     public MasterPasswordDialogViewModel(string title, string message)

@@ -30,10 +30,6 @@ public class PasswordRepository(Supabase.Client supabase)
         return passwords;
     }
 
-    /// <summary>Loads a single entry of the signed-in user.</summary>
-    /// <param name="id">Client-generated entry id.</param>
-    /// <returns>The row, or <c>null</c> when it does not exist (or belongs to another user — hidden by RLS).</returns>
-    /// <exception cref="UnauthenticatedUserException">No Supabase session.</exception>
     public async Task<EncryptedPassword?> GetPassword(Guid id)
     {
         EnsureThatLoggedIn();
@@ -45,9 +41,6 @@ public class PasswordRepository(Supabase.Client supabase)
         return password;
     }
 
-    /// <summary>Deletes an entry of the signed-in user. No-op when it does not exist.</summary>
-    /// <param name="id">Client-generated entry id.</param>
-    /// <exception cref="UnauthenticatedUserException">No Supabase session.</exception>
     public async Task DeletePassword(Guid id)
     {
         EnsureThatLoggedIn();

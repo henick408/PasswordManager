@@ -9,16 +9,11 @@ namespace PasswordManager.ViewModels;
 
 public partial class AddEditPasswordViewModel : ViewModelBase
 {
-    /// <summary>Category assigned when the user does not choose one.</summary>
     public const string DefaultCategory = "Other";
 
     [ObservableProperty]
     public partial PasswordEntry PasswordEntry { get; private set; }
 
-    /// <summary>
-    /// Edited name. Kept here rather than bound to <see cref="PasswordEntry"/> directly, so the validation
-    /// error can be cleared while typing; written back to the entry in <see cref="TryPrepareForSave"/>.
-    /// </summary>
     [ObservableProperty]
     public partial string Name { get; set; } = string.Empty;
 
@@ -89,11 +84,6 @@ public partial class AddEditPasswordViewModel : ViewModelBase
         Categories = categories;
     }
 
-    /// <summary>
-    /// Validates the form and completes the entry before saving: the name is required (trimmed),
-    /// a missing category becomes <see cref="DefaultCategory"/>.
-    /// </summary>
-    /// <returns><c>true</c> when the entry can be saved; otherwise the errors are shown in the form.</returns>
     public bool TryPrepareForSave()
     {
         string name = Name.Trim();
@@ -143,7 +133,6 @@ public partial class AddEditPasswordViewModel : ViewModelBase
                + (IsSpecialSigns ? 1 : 0);
     }
 
-    /// <summary>Copies the generated password; it is removed from the clipboard after 30 seconds.</summary>
     [RelayCommand]
     private async Task CopyGeneratedPasswordToClipboard()
     {

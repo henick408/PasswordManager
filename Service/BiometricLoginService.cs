@@ -19,9 +19,6 @@ public class BiometricLoginService(IBiometricAuthenticator authenticator) : IBio
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     private const int EmailSaltSize = 16;
-
-    // The email is not stored in plain text: only a salted SHA-256 hash, so reading the file
-    // does not reveal which account is enrolled. The email itself lives inside the encrypted Data.
     private record BiometricVault(int Version, string EmailSalt, string EmailHash, string Data);
 
     private BiometricVault? cachedVault;
@@ -130,8 +127,6 @@ public class BiometricLoginService(IBiometricAuthenticator authenticator) : IBio
         }
     }
 
-    // Binds the encrypted payload to the metadata stored in plain text next to it,
-    // so swapping the version or email hash in the file is detected on decryption.
     private static byte[] BuildAssociatedData(int version, string emailSalt, string emailHash) =>
         Encoding.UTF8.GetBytes($"{version}|{emailSalt}|{emailHash}");
 
@@ -160,7 +155,6 @@ public class BiometricLoginService(IBiometricAuthenticator authenticator) : IBio
                 || string.IsNullOrWhiteSpace(vault.EmailHash)
                 || string.IsNullOrWhiteSpace(vault.Data))
             {
-                // Outdated (e.g. v1) or malformed file: its Hello key is gone/unusable, start over.
                 TryDelete(FilePath);
                 return null;
             }
@@ -210,7 +204,6 @@ public class BiometricLoginService(IBiometricAuthenticator authenticator) : IBio
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            // Best effort: an undecryptable leftover file is harmless.
         }
     }
 }

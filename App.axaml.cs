@@ -13,7 +13,6 @@ namespace PasswordManager;
 
 public class App : Application
 {
-    /// <summary>Prevents stacking several "cannot connect" dialogs when multiple requests fail at once.</summary>
     private bool isConnectionErrorShown;
 
     public override void Initialize()
@@ -40,12 +39,6 @@ public class App : Application
         }
     }
 
-    /// <summary>
-    /// Last line of defence for requests made from commands (loading, adding, editing, deleting entries):
-    /// a lost connection shows an error dialog instead of crashing the app. Sign-in and sign-up
-    /// handle connection errors themselves and show them in the sign-in window.
-    /// Any other unhandled exception is left alone.
-    /// </summary>
     private async void OnUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs e)
     {
         if (!NetworkErrors.IsConnectionProblem(e.Exception)) return;

@@ -182,7 +182,6 @@ public partial class MainViewModel : ViewModelBase
         SelectedCategory = null;
     }
 
-    /// <summary>Signs out, zeroes the vault key and removes a copied password from the clipboard.</summary>
     [RelayCommand]
     private async Task SignOut()
     {
@@ -251,13 +250,8 @@ public partial class MainViewModel : ViewModelBase
         return new ObservableCollection<PasswordControlViewModel>(filtered);
     }
     
-    /// <summary>Number of undecryptable entries the user was last told about (avoids repeating the warning on every refresh).</summary>
     private int _reportedSkippedCount;
 
-    /// <summary>
-    /// Reloads the list. Entries that fail to decrypt are left out, and the user is warned
-    /// when their number changes.
-    /// </summary>
     private async Task ListPasswords()
     {
         PasswordList passwordList = await passwordService.GetPasswords();

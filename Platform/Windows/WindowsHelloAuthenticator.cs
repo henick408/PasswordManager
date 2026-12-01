@@ -8,14 +8,8 @@ using Windows.Security.Cryptography;
 
 namespace PasswordManager.Platform.Windows;
 
-/// <summary>
-/// Protects data with a key derived from a Windows Hello (TPM-backed) RSA signature of a fixed challenge.
-/// Hello signatures are deterministic (RSA PKCS#1 v1.5), so the same key is derived on every unlock.
-/// Blob layout: salt(32) | nonce(12) | tag(16) | ciphertext.
-/// </summary>
 public class WindowsHelloAuthenticator(ITopLevelProvider topLevelProvider) : IBiometricAuthenticator
 {
-    // Unique name, so the Hello key cannot collide with credentials of other unpackaged apps.
     private const string CredentialName = "PasswordManager.WindowsHello.7f3c2a9e-4b1d-4e8a-9c6f-2d5b8e1a0c47";
     private const int KeySize = 32;
     private const int SaltSize = 32;
@@ -114,7 +108,6 @@ public class WindowsHelloAuthenticator(ITopLevelProvider topLevelProvider) : IBi
         }
         catch (AuthenticationTagMismatchException exception)
         {
-            // Different Hello key (e.g. Hello was reset) or tampered data / metadata.
             CryptographicOperations.ZeroMemory(plaintext);
             throw new BiometricKeyInvalidatedException(exception);
         }
@@ -137,7 +130,6 @@ public class WindowsHelloAuthenticator(ITopLevelProvider topLevelProvider) : IBi
         }
         catch (Exception)
         {
-            // Key does not exist (or is already gone), nothing to remove.
         }
     }
 
@@ -159,17 +151,6 @@ public class WindowsHelloAuthenticator(ITopLevelProvider topLevelProvider) : IBi
         }
     }
 
-    /// <summary>
-    /// Checks that the key is protected by a TPM. Hello falls back to a software key on machines without
-    /// a (usable) TPM; such a key is far easier to extract, so the user has to explicitly accept it.
-    /// </summary>
-    /// <remarks>
-    /// Key attestation proves that this particular key lives in a TPM, but it often fails on devices that
-    /// do have a TPM (e.g. firmware TPMs without an attestation identity key certificate, or Hello not
-    /// managed by Windows Hello for Business). In that case the presence of a ready TPM is checked instead:
-    /// Windows Hello stores its keys in the TPM whenever one is usable.
-    /// </remarks>
-    /// <returns><c>true</c> when the key is TPM-backed or the user accepted the weaker protection.</returns>
     private static async Task<bool> ConfirmHardwareBackedAsync(KeyCredential credential,
         Func<string, Task<bool>> confirmWeakProtection)
     {
@@ -184,7 +165,6 @@ public class WindowsHelloAuthenticator(ITopLevelProvider topLevelProvider) : IBi
             "Your master password would be less protected on this device. Turn on Windows Hello anyway?");
     }
 
-    /// <summary>Wraps WinRT failures (COMException etc.) so callers only have to handle <see cref="BiometricException"/>.</summary>
     private static async Task<T> CallHelloAsync<T>(Func<Task<T>> call)
     {
         try

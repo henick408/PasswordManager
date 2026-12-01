@@ -39,16 +39,11 @@ public partial class MainWindow : Window
         autoLockService.LockRequested += OnLockRequested;
     }
 
-    /// <summary>Inactivity or OS session lock: sign out, which returns to the sign-in window.</summary>
     private async void OnLockRequested(object? sender, EventArgs e)
     {
         await viewModel.SignOutCommand.ExecuteAsync(null);
     }
 
-    /// <summary>
-    /// When the app is closed with a password still in the clipboard, postpones closing
-    /// until the clipboard is cleared (clipboard operations are asynchronous).
-    /// </summary>
     private async void MainWindow_Closing(object? sender, WindowClosingEventArgs e)
     {
         if (!ClipboardHelper.HasSensitiveText || e.CloseReason == WindowCloseReason.OSShutdown) return;
@@ -58,7 +53,6 @@ public partial class MainWindow : Window
         Close();
     }
 
-    /// <summary>Stops auto-lock; the service is a singleton and must not keep this window alive.</summary>
     private void MainWindow_Closed(object? sender, EventArgs e)
     {
         if (autoLockService is null) return;

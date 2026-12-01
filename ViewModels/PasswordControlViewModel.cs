@@ -42,7 +42,6 @@ public partial class PasswordControlViewModel : ViewModelBase
         }
     }
     
-    /// <summary>Copies the password; it is removed from the clipboard after 30 seconds.</summary>
     [RelayCommand]
     private async Task CopyPassword()
     {

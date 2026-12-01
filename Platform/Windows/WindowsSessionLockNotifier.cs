@@ -4,16 +4,10 @@ using PasswordManager.Service.Platform;
 
 namespace PasswordManager.Platform.Windows;
 
-/// <summary>
-/// Detects Windows session lock (Win+L, screen lock, switching user) through
-/// <see cref="SystemEvents.SessionSwitch"/>. The OS hook is registered only while
-/// someone is subscribed, because <see cref="SystemEvents"/> keeps static references.
-/// </summary>
 public class WindowsSessionLockNotifier : ISessionLockNotifier
 {
     private EventHandler? sessionLocked;
 
-    /// <inheritdoc />
     public event EventHandler? SessionLocked
     {
         add
@@ -34,9 +28,6 @@ public class WindowsSessionLockNotifier : ISessionLockNotifier
         }
     }
 
-    /// <summary>
-    /// May be called on the SystemEvents thread, so the event is forwarded to the UI thread.
-    /// </summary>
     private void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
     {
         if (e.Reason != SessionSwitchReason.SessionLock) return;
