@@ -76,11 +76,10 @@ public static class ServiceExtensions
             services.AddSingleton<IBiometricAuthenticator, UnsupportedBiometricAuthenticator>();
 
 #if WINDOWS
-        if (OperatingSystem.IsWindows())
-            services.AddSingleton<ISessionLockNotifier, WindowsSessionLockNotifier>();
-        else
+        services.AddSingleton<ISessionLockNotifier, WindowsSessionLockNotifier>();
+#else
+        services.AddSingleton<ISessionLockNotifier, NoSessionLockNotifier>();
 #endif
-            services.AddSingleton<ISessionLockNotifier, NoSessionLockNotifier>();
     }
 
     public static void AddRepositories(this IServiceCollection services)
