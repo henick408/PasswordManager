@@ -344,12 +344,6 @@ public partial class LoginRegisterViewModel : ViewModelBase
     private bool IsProperMasterPassword(out string error)
     {
         error = string.Empty;
-        string[] patterns = ["[a-z]", "[A-Z]", "[0-9]", "[^a-zA-Z0-9]"];
-        if (!patterns.All(pattern => Regex.IsMatch(MasterPassword, pattern)))
-        {
-            error = "Include uppercase, lowercase, a number, and a symbol.";
-            return false;
-        }
 
         if (MasterPassword.Length < 12)
         {
