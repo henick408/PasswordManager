@@ -345,9 +345,9 @@ public partial class LoginRegisterViewModel : ViewModelBase
     {
         error = string.Empty;
 
-        if (MasterPassword.Length < 12)
+        if (MasterPassword.Length < 15)
         {
-            error = "Use at least 12 characters.";
+            error = "Use at least 15 characters.";
             return false;
         }
 
